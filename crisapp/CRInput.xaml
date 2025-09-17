@@ -1,0 +1,50 @@
+﻿<Page x:Class="crisapp.CRInput"
+      
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:crisapp"
+      mc:Ignorable="d" 
+      HorizontalAlignment="left"
+      Title="Page1" Width="813.286">
+
+    <Grid Margin="0,10,-273,0" HorizontalAlignment="Left" Width="1086">
+
+        <Label Content="Expense Document Import" HorizontalAlignment="Left" Height="26" Margin="10,0,0,0" VerticalAlignment="Top" Width="309" FontWeight="Bold" Background="#FF0A3F32" Foreground="#FFF5F3F3" />
+        <Label Content="Username" HorizontalAlignment="Left" Margin="15,31,0,0" VerticalAlignment="Top"  Height="23" Width="85" FontWeight="Bold" FontSize="9"/>
+        <Label Content="Password" HorizontalAlignment="Left" Height="23" Margin="15,55,0,0" VerticalAlignment="Top" Width="85" FontWeight="Bold" FontSize="9"/>
+        <TextBox HorizontalAlignment="Left" Height="19" x:Name="ltxtUser" Margin="105,31,0,0" VerticalContentAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" MaxLength="32"/>
+        <PasswordBox HorizontalAlignment="Left" x:Name="ltxtPwd" PasswordChar="*" Height="19" Margin="105,59,0,0" VerticalContentAlignment="Center" VerticalAlignment="Top" Width="120" MaxLength="32"/>
+
+        <Label Content="Start Date" HorizontalAlignment="Left" Height="24" Margin="10,83,0,0" VerticalAlignment="Top" Width="121" FontWeight="Bold" RenderTransformOrigin="0.5,0.5" FontSize="9"/>
+        <Button Content="Import" HorizontalAlignment="Left" Height="22" Margin="84,168,0,0" VerticalAlignment="Top" Width="55" Click="Button_ClickSubmit" FontWeight="Bold" Background="#FFDDE5CC"/>
+        <Button Content="Back" HorizontalAlignment="Left" Height="22" Margin="24,168,0,0" VerticalAlignment="Top" Width="55" FontWeight="Bold" Background="#FFDDE5CC" Click="Button_ClickHome"/>
+        <Label Content="End Date" HorizontalAlignment="Left" Height="23" Margin="10,107,0,0" VerticalAlignment="Top" Width="111" FontSize="9" FontWeight="Bold"/>
+        <Button Content="View" x:Name="htStatusButton" HorizontalAlignment="Left" Margin="151,168,0,0" VerticalAlignment="Top" Height="22" Width="55" Background="#FFDDE5CC" Click="Button_ClickView" FontWeight="Bold" Visibility="Hidden" />
+        <Label Content="" x:Name="lbStatus" HorizontalAlignment="Left" Margin="64,135,0,0" VerticalAlignment="Top" Width="183"  Height="28" Visibility="Visible"/>
+        <ListView HorizontalContentAlignment="Center" HorizontalAlignment="Left" Height="Auto" VerticalAlignment="Top" Width="Auto" Margin="319,39,0,0" x:Name="listRecords" ItemsSource="{Binding Item}" Visibility="Hidden" FontSize="12">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn  Header="RTGId" Width="80" DisplayMemberBinding="{Binding rtgId}" />
+                    <GridViewColumn Header="ReportId" Width="140" DisplayMemberBinding="{Binding reportId}" />
+                    <GridViewColumn Header="Invoice" Width="140" DisplayMemberBinding="{Binding voucherInvoice}" />
+                    <GridViewColumn Header="Date" Width="140" DisplayMemberBinding="{Binding invoiceDateString}" />
+                    <GridViewColumn Header="Vendor" Width="60" DisplayMemberBinding="{Binding vendorNumber}" />
+                    <GridViewColumn>
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button DataContext="{Binding recordKey}" Content="Download" Margin="0" VerticalAlignment="Center"  Click="Button_Click_Item" FontSize="8" Background="#FFDDE5CC" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+
+                </GridView>
+            </ListView.View>
+        </ListView>
+        <Button x:Name="lbtExpo" Content="Computron-Export" HorizontalAlignment="Left" Height="17" Margin="566,17,0,0" VerticalAlignment="Top" Width="92" FontSize="10" Click="Button_ClickExport" Foreground="Green" Background="#FFDDE5CC" Visibility="Hidden" IsEnabled="False"/>
+        <DatePicker HorizontalAlignment="Left" Margin="105,81,0,0" VerticalAlignment="Top" Width="120" x:Name="ltxtStartDate"/>
+        <DatePicker HorizontalAlignment="Left" Margin="105,106,0,0" VerticalAlignment="Top" Width="120" x:Name="ltxtEndDate"/>
+
+    </Grid>
+</Page>

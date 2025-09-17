@@ -1,0 +1,35 @@
+﻿<Window x:Class="crisapp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:crisapp"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+         Closing="Window_Closing"
+        Loaded="Window_Loaded"
+        Title="Intranet Applications" Icon="pack://siteoforigin:,,,/Resources/crisapp.ico" >
+    <StackPanel Margin="0,0,-229,0">
+       
+        <Grid Height="110" Margin="0,0,354,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <DockPanel Height="AUto" Margin="0,0,-125,0">
+                <Menu x:Name="menuMain" DockPanel.Dock="Top" HorizontalAlignment="Left" Height="40" VerticalAlignment="Top" FontFamily="Times New Roman" FontSize="16" BorderBrush="#FFD4D4D0" Background="#FFEEEEE6" Margin="0">
+                    <Menu.Style>
+                        <Style TargetType="{x:Type Menu}">
+                            <Setter Property="Background" Value="#FFE6E8DD"></Setter>
+                        </Style>
+                    </Menu.Style>
+                </Menu>
+            </DockPanel>
+            <Image HorizontalAlignment="Right" Height="70" Margin="0,-40,0,0" Width="110" Source="Resources/RTGlogo.gif"/>
+           
+        </Grid>
+        <Frame Name="lmain" NavigationUIVisibility="Hidden" Margin="0,0,0,0"/>
+        <Grid Name="lmainGrid" Visibility="Hidden" Height="110" Margin="35,0,354,0">
+        </Grid>
+    </StackPanel>
+
+</Window>
